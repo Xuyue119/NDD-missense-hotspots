@@ -1,5 +1,6 @@
 rm(list=ls())
 setwd(Sys.getenv("NDD_ROOT","."))
+
 library(ggplot2)
 
 dir.create("output",showWarnings=FALSE)
