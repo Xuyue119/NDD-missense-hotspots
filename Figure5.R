@@ -1,5 +1,8 @@
-#Figure 5B-D: Both-clustered versus Non-clustered variants
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
+
 library(ggplot2)
+#Figure 5B-D
 
 read_input <- function(f,cols){p<-file.path("data",f);if(!file.exists(p))
   stop("Missing ",p,". Do not substitute Figure S5 Both/Non data.");
