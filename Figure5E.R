@@ -1,64 +1,36 @@
-# Figure5E
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
 library(ggplot2)
-library(dplyr)
-library(ggpubr)
 
-INPUT_DIR <- "data/"
-OUT_DIR   <- "output"
+#Figure 5E
+dir.create("output",showWarnings=FALSE)
 
-drsa_df <- read.csv(file.path(INPUT_DIR, "Figure5E.dRSA_long.csv"),
-                    stringsAsFactors = FALSE)
-stats   <- read.csv(file.path(INPUT_DIR, "Figure5E.dRSA_stats.csv"),
-                    stringsAsFactors = FALSE)
+# 1. Read dRSA values and adjusted pairwise P values
+d <- read.csv("data/Figure5E.dRSA_long.csv")
+s <- read.csv("data/Figure5E.dRSA_stats.csv")
+d$Group <- factor(d$Group,paste(c("Benign","Non-clustered","Both-clustered"),"variants"))
 
-drsa_df$Group <- factor(drsa_df$Group,
-                        levels = c("Benign variants",
-                                   "Non-clustered variants",
-                                   "Both-clustered variants"))
+q <- c(s$Padj_Benign_Non,s$Padj_Benign_Both,s$Padj_Non_Both)
+stopifnot(nrow(s)==1,!anyNA(d$Group),all(is.finite(d$Value)),all(q>=0 & q<=1))
 
-p_bn    <- stats$Padj_Benign_Non[1]
-p_bd    <- stats$Padj_Benign_Both[1]
-p_nd    <- stats$Padj_Non_Both[1]
-smd_nd  <- stats$SMD_Non_vs_Both[1]
-smd_l   <- stats$SMD_CI_L[1]
-smd_u   <- stats$SMD_CI_U[1]
+# 2. Prepare significance annotations
+h <- max(d$Value)
+a <- data.frame(i=c(1,1,2),j=c(2,3,3),y=h*c(1.04,1.14,1.24),
+  label=cut(q,c(0,.001,.01,.05,Inf),c("***","**","*",""),right=FALSE))
+a <- a[q<.05,]
 
-my_colors <- c(
-  "Benign variants"         = "#A1C299",
-  "Non-clustered variants"  = "#6C8EBF",
-  "Both-clustered variants" = "#D05A4E"
-)
+# 3. Non-clustered minus Both-clustered
+p <- ggplot(d,aes(Group,Value,fill=Group))+
+  geom_violin(trim=FALSE,color=NA,alpha=.85)+
+  geom_boxplot(width=.12,outlier.shape=NA,alpha=.6)+
+  scale_fill_manual(values=c("#999999","#4C83A8","#C75A35"))+
+  geom_segment(data=a,aes(x=i,xend=j,y=y,yend=y),inherit.aes=FALSE)+
+  geom_text(data=a,aes((i+j)/2,y+.035*h,label=label),inherit.aes=FALSE)+
+  scale_x_discrete(labels=c("Benign","Non-clustered","Both-clustered"))+
+  labs(x=NULL,y="Magnitude of dRSA",
+       subtitle=sprintf("SMD (Non - Both) = %.3f (95%% CI %.3f to %.3f)",
+                        s$SMD_Non_vs_Both,s$SMD_CI_L,s$SMD_CI_U))+
+  theme_classic(10)+theme(legend.position="none")
 
-comps <- list()
-if (isTRUE(p_bn < 0.05)) comps[[length(comps) + 1]] <- c("Benign variants", "Non-clustered variants")
-if (isTRUE(p_bd < 0.05)) comps[[length(comps) + 1]] <- c("Benign variants", "Both-clustered variants")
-if (isTRUE(p_nd < 0.05)) comps[[length(comps) + 1]] <- c("Non-clustered variants", "Both-clustered variants")
-
-p_A <- ggplot(drsa_df, aes(x = Group, y = Value, fill = Group)) +
-  geom_violin(trim = FALSE, alpha = 0.85, color = NA) +
-  geom_boxplot(width = 0.12, color = "black", alpha = 0.6,
-               outlier.shape = NA, linewidth = 0.5) +
-  scale_fill_manual(values = my_colors) +
-  theme_classic(base_size = 22) +
-  labs(
-    title    = "A. dRSA (site-local solvent accessibility change magnitude)",
-    subtitle = sprintf("SMD(Both\u2212Non) = %+.2f [%+.2f, %+.2f], q = %.3f \u2605",
-                       smd_nd, smd_l, smd_u, p_nd),
-    x = "", y = "dRSA (|SASA change magnitude|)") +
-  theme(
-    plot.title    = element_text(size = 24, face = "bold", hjust = 0),
-    plot.subtitle = element_text(size = 19, color = "#D05A4E", face = "bold", hjust = 0),
-    axis.text.x   = element_text(angle = 25, hjust = 1, size = 19, face = "bold"),
-    axis.text.y   = element_text(size = 19),
-    legend.position = "none") +
-  scale_y_continuous(expand = expansion(mult = c(0.05, 0.45)))
-
-if (length(comps) > 0) {
-  p_A <- p_A + stat_compare_means(
-    comparisons = comps, method = "wilcox.test",
-    label = "p.format", hide.ns = TRUE,
-    step.increase = 0.14, tip.length = 0.015,
-    size = 6.0, vjust = 0.4)
-}
-
-ggsave(file.path(OUT_DIR, "Figure5E_dRSA_violin.svg"), p_A, width = 12, height = 11)
+print(p)
+for(e in c("svg","pdf")) ggsave(paste0("output/Figure5E_dRSA_violin.",e),p,width=12,height=10,units="cm")
