@@ -1,15 +1,24 @@
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
 library(ggplot2)
-library(svglite)
+
+dir.create("output",showWarnings=FALSE)
+
 #Figure S2A-D
 red <- "#BF1D2D";blue <- "#3D549D"
-star <- function(p) ifelse(is.na(p),"",ifelse(p<0.001,"***",ifelse(p<0.01,"**",ifelse(p<0.05,"*",""))))
-save_panel <- function(p,name){print(p);ggsave(file.path("output",paste0(name,".svg")),p,width=8.5,height=7.5,units="cm");ggsave(file.path("output",paste0(name,".pdf")),p,width=8.5,height=7.5,units="cm")}
-base_theme <- theme_classic(base_size=10)+theme(axis.text=element_text(color="black"),axis.title=element_text(color="black"),axis.line=element_line(linewidth=0.5),axis.ticks=element_line(linewidth=0.5))
+star <- function(p) ifelse(is.na(p),"",
+                           ifelse(p<0.001,"***",ifelse(p<0.01,"**",ifelse(p<0.05,"*",""))))
+save_panel <- function(p,name){print(p);
+                               ggsave(file.path("output",paste0(name,".svg")),p,width=8.5,height=7.5,units="cm");
+                               ggsave(file.path("output",paste0(name,".pdf")),p,width=8.5,height=7.5,units="cm")}
+base_theme <- theme_classic(base_size=10)+theme(axis.text=element_text(color="black"),
+                                                axis.title=element_text(color="black"),
+                                                axis.line=element_line(linewidth=0.5),
+                                                axis.ticks=element_line(linewidth=0.5))
 
 #Figure S2A
 d <- read.csv("data/FigureS2A_recurrence.csv",check.names=FALSE)
 d <- d[match(c("1","2","3","4+"),d$Category),]
-if(nrow(d)!=4 || anyNA(d$Category)) stop("Expected recurrence categories 1, 2, 3, 4+")
 d$x <- 1:4
 p <- ggplot()+
   geom_errorbar(data=d,aes(x=x-0.07,ymin=Proband_CI_low,ymax=Proband_CI_high),width=0.08,linewidth=0.6,color=red)+
@@ -29,12 +38,11 @@ ecdf$Group <- factor(ecdf$Group,levels=c("Proband","Sibling"))
 plot_ecdf <- function(predictor,panel,xlab,show_legend){
   d <- subset(ecdf,Predictor==predictor)
   p_adj <- stats$p_adj_BH[stats$Panel==paste0("FigureS2",panel)]
-  if(!nrow(d) || length(p_adj)!=1) stop(paste("Missing ECDF or adjusted P:",predictor))
   p <- ggplot(d,aes(x=Score,y=Cumulative_proportion,color=Group,group=Group))+
     geom_step(linewidth=0.75,direction="hv")+
     annotate("text",x=0.08,y=0.94,label=star(p_adj),size=4)+
     scale_color_manual(values=c(Proband=red,Sibling=blue))+
-    scale_x_continuous(limits=c(0,1),breaks=seq(0,1,0.2),expand=c(0,0))+
+    scale_x_continuous(limits=c(0,1),breaks=seq(0,1,.2),expand=expansion(mult=c(0,.025)))+
     scale_y_continuous(limits=c(0,1),breaks=seq(0,1,0.25),expand=c(0,0))+
     labs(x=xlab,y="Cumulative proportion",color=NULL)+base_theme+
     theme(legend.position=if(show_legend) "top" else "none",legend.justification="left")
