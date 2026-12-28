@@ -1,3 +1,5 @@
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
 library(RIdeogram)
 
 #Figure 3D
@@ -19,6 +21,4 @@ ideogram(
   output="output/Figure3D.svg"
 )
 
-p <- svg2pdf("output/Figure3D.svg",file="output/Figure3D")
-grid::grid.newpage()
-grid::grid.draw(p)
+svg2pdf("output/Figure3D.pdf",file="output/Figure3D")
