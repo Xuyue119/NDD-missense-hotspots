@@ -59,11 +59,8 @@ reference variants from TOPMed and gnomAD.
 
 Software: https://github.com/TNTurnerLab/3D-CLUMP
 
-The following command documents the modified 3D-CLUMP implementation
-used in this study.
-
 ```bash
-python 3D-CLUMP.modified.py \
+python 3D-CLUMP.py \
     -f inputfile \
     -p protein_lengths \
     -s structurepath \
@@ -74,26 +71,6 @@ python 3D-CLUMP.modified.py \
 
 Analyses were performed separately for TOPMed and gnomAD using the
 corresponding reference datasets and coverage-matched inputs.
-
-The clustering commands require appropriately formatted cohort-specific
-variant and reference files.
-
-### 1.3 Hotspot gene classification
-
-The Benjamini-Hochberg procedure was applied separately within each
-of the four clustering analyses using an FDR threshold of 5%.
-
-Genes with significant missense clustering in at least one analysis
-were retained after negative-control filtering.
-
-The stringent gene set comprised 115 genes with evaluable results
-from at least one Denovonear analysis and at least one 3D-CLUMP analysis.
-
-| Class | Clustering support | Number of genes |
-|---|---|---:|
-| I | Both-supported | 44 |
-| II | Denovonear-supported | 23 |
-| III | 3D-CLUMP-supported | 48 |
 
 ## 2. Mutation-rate estimation
 
