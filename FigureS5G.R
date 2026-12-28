@@ -1,3 +1,6 @@
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
+
 library(ggplot2)
 library(dplyr)
 
@@ -35,7 +38,7 @@ subtitle_txt <- sprintf(
   "PERMANOVA p = %.3f  |  CV AUC = %.2f  |  Centroid p = %.3f",
   permanova_p, cv_auc_val, cent_p)
 
-p_D <- ggplot(pc_df, aes(x = PC1, y = PC2, color = Group)) +
+pS5g <- ggplot(pc_df, aes(x = PC1, y = PC2, color = Group)) +
   stat_ellipse(level = 0.95, type = "norm", linetype = "dashed",
                linewidth = 1.0, alpha = 0.7) +
   geom_point(size = 2.4, alpha = 0.5) +
@@ -46,7 +49,7 @@ p_D <- ggplot(pc_df, aes(x = PC1, y = PC2, color = Group)) +
                "Both-clustered variants" = "Both-clustered")) +
   theme_bw(base_size = 20) +
   labs(
-    title = "D. Joint 27-parameter profile: not separable",
+    title = "Principal component analysis of 27 structural descriptors",
     subtitle = subtitle_txt,
     x = sprintf("PC1 (%.1f%%)", ve[1]*100),
     y = sprintf("PC2 (%.1f%%)", ve[2]*100)) +
@@ -56,5 +59,5 @@ p_D <- ggplot(pc_df, aes(x = PC1, y = PC2, color = Group)) +
         axis.text     = element_text(size = 17),
         legend.text   = element_text(size = 18),
         legend.title  = element_text(size = 18))
-
-ggsave(file.path(OUT_DIR, "FigureS5G_Multivariate.pdf"),p_D, width = 12, height = 11)
+print(pS5g)
+ggsave(file.path(OUT_DIR, "FigureS5G_Multivariate.pdf"),pS5g, width = 12, height = 11)
