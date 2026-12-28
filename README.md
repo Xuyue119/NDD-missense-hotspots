@@ -158,6 +158,7 @@ Run after gene-level mutation-rate estimation:
 
 ```bash
 python analysis/siterate.py
+```
 
 ## 3. Protein structural characterization
 
