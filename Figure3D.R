@@ -22,4 +22,4 @@ ideogram(
   output="output/Figure3D.svg"
 )
 
-svg2pdf("output/Figure3D.pdf",file="output/Figure3D")
+svg2pdf("output/Figure3D.svg",file="output/Figure3D")
