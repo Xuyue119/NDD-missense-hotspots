@@ -1,42 +1,27 @@
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
+
 library(ggplot2)
-library(dplyr)
 
-INPUT_DIR <- "data/"
-OUT_DIR   <- "output"
+#Figure 5F
+dir.create("output",showWarnings=FALSE)
 
-dat <- read.csv(file.path(INPUT_DIR, "Figure5F_dimension.csv"),stringsAsFactors = FALSE)
-dat <- dat %>%
-  mutate(
-    neg_log10_q=-log10(pmax(P_adj,.Machine$double.xmin)),
-    P_label=case_when(
-      P_adj<0.001~"***",
-      P_adj<0.01~"**",
-      P_adj<0.05~"*",
-      TRUE~"")) %>% arrange(neg_log10_q)
+# 1. Fisher's combined P values across seven structural dimensions
+d <- read.csv("data/Figure5F_dimension.csv")
+stopifnot(nrow(d)==7,!anyDuplicated(d$Dimension),all(d$P_adj>0 & d$P_adj<=1),
+          max(abs(p.adjust(d$P_combined,"BH")-d$P_adj))<1e-8)
 
-dat$Dimension <- factor(
-  dat$Dimension,
-  levels=dat$Dimension)
+d$x <- -log10(d$P_adj)
+d$stars <- cut(d$P_adj,c(0,.001,.01,.05,Inf),c("***","**","*",""),right=FALSE)
+d$y <- reorder(gsub("_"," ",d$Dimension),d$x)
 
-p <- ggplot(dat,aes(x = neg_log10_q,y = Dimension,color = Significance)) +
-  geom_vline(xintercept = -log10(0.05),linetype = "dashed",linewidth = 0.7,color = "grey45") +
-  geom_segment(
-    aes(x = 0,xend = neg_log10_q,yend = Dimension),
-    linewidth = 1.0,alpha = 0.75) +
-  geom_point(size = 3.8) +
-  geom_text(aes(label = P_label),hjust = -0.08,size = 3.2,show.legend = FALSE,color = "black") +
-  scale_color_manual(values = "#888888") +
-  scale_x_continuous(
-    name = expression(-log[10]("FDR-adjusted P")),
-    expand = expansion(mult = c(0.02, 0.42))) +
-  coord_cartesian(clip = "off") +
-  theme_classic(base_size = 12) +
-  theme(axis.title.y = element_blank(),
-    axis.text.y = element_text(face = "bold",color = "black"),
-    axis.text.x = element_text(color = "black"),
-    legend.position = "bottom",
-    plot.title = element_text(face = "bold",size = 14),
-    plot.subtitle = element_text(size = 10,color = "grey30"),
-    plot.caption = element_text(size = 8,color = "grey35",hjust = 0),
-    plot.margin = margin(10, 115, 10, 10))
-ggsave(file.path(output_dir, "Figure_Seven_Dimension_Integrated_Evidence.svg"),plot = p)
+# 2. Dimension-level evidence
+p <- ggplot(d,aes(x,y))+
+  geom_vline(xintercept=-log10(.05),linetype=2,color="grey45")+
+  geom_segment(aes(x=0,xend=x,yend=y),linewidth=1,color="grey70")+
+  geom_point(size=3,color="grey50")+geom_text(aes(label=stars),nudge_y=.2)+
+  labs(x=expression(-log[10]("FDR-adjusted P")),y=NULL)+theme_classic(10)
+
+print(p)
+for(e in c("svg","pdf")) ggsave(paste0("output/Figure_Seven_Dimension_Integrated_Evidence.",e),
+                                 p,width=14,height=9,units="cm")
