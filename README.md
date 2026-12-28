@@ -90,6 +90,7 @@ The stringent gene set comprised 115 genes with evaluable results
 from at least one Denovonear analysis and at least one 3D-CLUMP analysis.
 
 | Class | Clustering support | Number of genes |
+|---|---|---:|
 | I | Both-supported | 44 |
 | II | Denovonear-supported | 23 |
 | III | 3D-CLUMP-supported | 48 |
@@ -139,6 +140,24 @@ Expected = 2 × N × mu
 
 Expected counts were summed across genes and cohorts before calculating
 observed-to-expected ratios.
+
+### 2.3 Site-specific mutation probabilities
+
+Site-specific missense mutation probabilities were calculated using the SiteRates module implemented in Denovonear.
+
+Required input files:
+
+- `data/genes_115_denovonear.tsv`
+- `data/selected_transcripts_115.tsv`
+- `data/observed_unique_SNVs_115.tsv`
+- `output/denovonear_transcript_rates_115.tsv`
+
+The observed SNV file contains 966 distinct variants across probands and unaffected siblings and is used to verify coverage of the mutation opportunity set.
+
+Run after gene-level mutation-rate estimation:
+
+```bash
+python analysis/siterate.py
 
 ## 3. Protein structural characterization
 
