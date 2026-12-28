@@ -1,4 +1,8 @@
+rm(list=ls())
+setwd(Sys.getenv("NDD_ROOT","."))
+
 library(ggplot2)
+
 #Figure S5B-D
 read_input<-function(f,cols){p<-file.path("data",f);if(!file.exists(p))stop("Missing ",p);d<-read.csv(p,check.names=FALSE,stringsAsFactors=FALSE);m<-setdiff(cols,names(d));if(length(m))stop(f," missing: ",paste(m,collapse=", "));d}
 fmtp<-function(p)ifelse(p<.001,"<0.001",sprintf("%.3f",p))
