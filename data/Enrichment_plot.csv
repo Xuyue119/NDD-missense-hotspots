@@ -1,73 +1,72 @@
-"Analysis","Database","Class","Description","GeneRatio_num","Count","FDR"
-"methods","GO_BP","Both-supported","cellular response to peptide hormone stimulus",0.19047619047619,8,0.000948979
-"methods","GO_BP","Both-supported","response to peptide hormone",0.214285714285714,9,0.000948979
-"methods","GO_BP","Both-supported","cellular response to insulin stimulus",0.142857142857143,6,0.007992163
-"methods","GO_BP","Both-supported","response to insulin",0.142857142857143,6,0.023783546
-"methods","GO_BP","Both-supported","small molecule biosynthetic process",0.19047619047619,8,0.026484344
-"methods","GO_BP","Both-supported","cellular response to fibroblast growth factor stimulus",0.0952380952380952,4,0.038291028
-"methods","GO_BP","Both-supported","response to fibroblast growth factor",0.0952380952380952,4,0.044351645
-"methods","GO_BP","Both-supported","Ras protein signal transduction",0.0952380952380952,4,0.044351645
-"methods","KEGG","Both-supported","Long-term depression",0.151515151515152,5,0.00121979
-"methods","KEGG","Both-supported","Oxytocin signaling pathway",0.181818181818182,6,0.003177087
-"methods","KEGG","Both-supported","Serotonergic synapse",0.151515151515152,5,0.004164575
-"methods","KEGG","Both-supported","Ras signaling pathway",0.181818181818182,6,0.01183707
-"methods","KEGG","Both-supported","Phospholipase D signaling pathway",0.151515151515152,5,0.013356363
-"methods","KEGG","Both-supported","PD-L1 expression and PD-1 checkpoint pathway in cancer",0.121212121212121,4,0.013356363
-"methods","KEGG","Both-supported","Alcoholism",0.151515151515152,5,0.013356363
-"methods","KEGG","Both-supported","Melanogenesis",0.121212121212121,4,0.019672897
-"methods","DisGeNET","Both-supported","Cardio-facio-cutaneous syndrome",0.113636363636364,5,2.61562464199779e-07
-"methods","DisGeNET","Both-supported","Noonan Syndrome",0.136363636363636,6,2.61562464199779e-07
-"methods","DisGeNET","Both-supported","RASopathy",0.136363636363636,6,2.61562464199779e-07
-"methods","DisGeNET","Both-supported","Noonan Syndrome 1",0.113636363636364,5,2.69889332708445e-06
-"methods","DisGeNET","Both-supported","Noonan syndrome and Noonan-related syndrome",0.113636363636364,5,3.07080717797612e-06
-"methods","DisGeNET","Both-supported","Neurodevelopmental delay",0.181818181818182,8,2.17104840652759e-05
-"methods","DisGeNET","Both-supported","Global developmental delay",0.181818181818182,8,0.000440601298486381
-"methods","DisGeNET","Both-supported","Intellectual Disability",0.25,11,0.00048118398364067
-"methods","GO_BP","Denovonear-supported","regulation of monoatomic cation transmembrane transport",0.217391304347826,5,0.0415887384840984
-"methods","GO_BP","Denovonear-supported","regulation of monoatomic ion transmembrane transport",0.217391304347826,5,0.0415887384840984
-"methods","GO_BP","Denovonear-supported","regulation of metal ion transport",0.217391304347826,5,0.0415887384840984
-"methods","GO_BP","Denovonear-supported","negative regulation of cation transmembrane transport",0.130434782608696,3,0.0415887384840984
-"methods","GO_BP","Denovonear-supported","negative regulation of monoatomic ion transmembrane transport",0.130434782608696,3,0.0415887384840984
-"methods","GO_BP","Denovonear-supported","negative regulation of intracellular signal transduction",0.260869565217391,6,0.0482037158243605
-"methods","GO_BP","Denovonear-supported","regulation of transmembrane transport",0.217391304347826,5,0.0482037158243605
-"methods","GO_BP","Denovonear-supported","regulation of monoatomic ion transport",0.217391304347826,5,0.0482037158243605
-"methods","KEGG","Denovonear-supported","Dopaminergic synapse",0.266666666666667,4,0.010417987
-"methods","KEGG","Denovonear-supported","Glutamatergic synapse",0.266666666666667,4,0.010417987
-"methods","KEGG","Denovonear-supported","Kaposi sarcoma-associated herpesvirus infection",0.266666666666667,4,0.010417987
-"methods","KEGG","Denovonear-supported","PI3K-Akt signaling pathway",0.333333333333333,5,0.014390931
-"methods","KEGG","Denovonear-supported","PD-L1 expression and PD-1 checkpoint pathway in cancer",0.2,3,0.017732327
-"methods","KEGG","Denovonear-supported","Serotonergic synapse",0.2,3,0.023736396
-"methods","KEGG","Denovonear-supported","Hepatitis C",0.2,3,0.028244159
-"methods","KEGG","Denovonear-supported","Oocyte meiosis",0.2,3,0.029784628
-"methods","DisGeNET","Denovonear-supported","Seizures",0.347826086956522,8,3.61639840438187e-06
-"methods","DisGeNET","Denovonear-supported","Intellectual Disability",0.434782608695652,10,1.13685427319298e-05
-"methods","DisGeNET","Denovonear-supported","Neurodevelopmental Disorders",0.347826086956522,8,0.00044817013978169
-"methods","DisGeNET","Denovonear-supported","Non-specific syndromic intellectual disability",0.260869565217391,6,0.000846492544704039
-"methods","DisGeNET","Denovonear-supported","Global developmental delay",0.217391304347826,5,0.00397843723813195
-"methods","DisGeNET","Denovonear-supported","Autism Spectrum Disorders",0.217391304347826,5,0.0126118203137683
-"annotation","GO_MF","Known genes in database","ribonucleoside triphosphate phosphatase activity",0.37037037037037,20,2.30290589059124e-10
-"annotation","GO_MF","Known genes in database","GTPase activity",0.203703703703704,11,1.40727013891245e-07
-"annotation","GO_MF","Known genes in database","G protein activity",0.111111111111111,6,1.47146788803579e-07
-"annotation","GO_MF","Known genes in database","GDP binding",0.0925925925925926,5,3.78469473181556e-05
-"annotation","GO_MF","Known genes in database","hormone receptor binding",0.0740740740740741,4,3.78469473181556e-05
-"annotation","GO_MF","Known genes in database","GTP binding",0.166666666666667,9,3.78469473181556e-05
-"annotation","GO_MF","Known genes in database","guanyl nucleotide binding",0.166666666666667,9,5.40701793539204e-05
-"annotation","GO_MF","Known genes in database","guanyl ribonucleotide binding",0.166666666666667,9,5.40701793539204e-05
-"annotation","KEGG","Known genes in database","Dopaminergic synapse",0.191489361702128,9,2.26890840518876e-05
-"annotation","KEGG","Known genes in database","Long-term depression",0.148936170212766,7,2.90106706815718e-05
-"annotation","KEGG","Known genes in database","PD-L1 expression and PD-1 checkpoint pathway in cancer",0.148936170212766,7,7.54729524747863e-05
-"annotation","KEGG","Known genes in database","Relaxin signaling pathway",0.170212765957447,8,9.87596442783475e-05
-"annotation","KEGG","Known genes in database","Human cytomegalovirus infection",0.191489361702128,9,9.87596442783475e-05
-"annotation","KEGG","Known genes in database","Alcoholism",0.170212765957447,8,9.87596442783475e-05
-"annotation","KEGG","Known genes in database","Serotonergic synapse",0.148936170212766,7,9.87596442783475e-05
-"annotation","KEGG","Known genes in database","Human immunodeficiency virus 1 infection",0.170212765957447,8,0.000220621101966222
-"annotation","DisGeNET","Known genes in database","Intellectual Disability",0.472727272727273,26,3.40411486295571e-15
-"annotation","DisGeNET","Known genes in database","Neurodevelopmental Disorders",0.381818181818182,21,1.36353033664377e-10
-"annotation","DisGeNET","Known genes in database","Seizures",0.272727272727273,15,1.70652596221262e-10
-"annotation","DisGeNET","Known genes in database","Non-specific syndromic intellectual disability",0.290909090909091,16,4.25955554439034e-10
-"annotation","DisGeNET","Known genes in database","Non-specific early-onset epileptic encephalopathy",0.163636363636364,9,4.79028267037257e-10
-"annotation","DisGeNET","Known genes in database","Global developmental delay",0.272727272727273,15,8.39411669205759e-10
-"annotation","DisGeNET","Known genes in database","Noonan Syndrome",0.127272727272727,7,8.23129524951518e-09
-"annotation","DisGeNET","Known genes in database","RASopathy",0.127272727272727,7,8.23129524951518e-09
-"annotation","GO_MF","Others","polypeptide N-acetylgalactosaminyltransferase activity",0.0526315789473684,3,0.017866589657425
-"annotation","KEGG","Others","Mucin type O-glycan biosynthesis",0.0967741935483871,3,0.0348042615510768
+Analysis,Database,Class,Description,GeneRatio_num,Count,FDR
+methods,GO Biological Process,Both-supported,response to peptide hormone,0.214285714,9,0.000948979
+methods,GO Biological Process,Both-supported,cellular response to peptide hormone stimulus,0.19047619,8,0.000948979
+methods,GO Biological Process,Both-supported,cellular response to insulin stimulus,0.142857143,6,0.007992163
+methods,GO Biological Process,Both-supported,response to insulin,0.142857143,6,0.023783546
+methods,GO Biological Process,Both-supported,small molecule biosynthetic process,0.19047619,8,0.026484344
+methods,GO Biological Process,Both-supported,cellular response to fibroblast growth factor stimulus,0.095238095,4,0.038291028
+methods,GO Biological Process,Both-supported,response to fibroblast growth factor,0.095238095,4,0.044351645
+methods,GO Biological Process,Both-supported,Ras protein signal transduction,0.095238095,4,0.044351645
+methods,GO Biological Process,Denovonear-supported,negative regulation of intracellular signal transduction,0.260869565,6,0.048203716
+methods,GO Biological Process,Denovonear-supported,regulation of monoatomic cation transmembrane transport,0.217391304,5,0.041588738
+methods,GO Biological Process,Denovonear-supported,regulation of monoatomic ion transmembrane transport,0.217391304,5,0.041588738
+methods,GO Biological Process,Denovonear-supported,regulation of metal ion transport,0.217391304,5,0.041588738
+methods,GO Biological Process,Denovonear-supported,regulation of transmembrane transport,0.217391304,5,0.048203716
+methods,GO Biological Process,Denovonear-supported,regulation of monoatomic ion transport,0.217391304,5,0.048203716
+methods,GO Biological Process,Denovonear-supported,negative regulation of cation transmembrane transport,0.130434783,3,0.041588738
+methods,GO Biological Process,Denovonear-supported,negative regulation of monoatomic ion transmembrane transport,0.130434783,3,0.041588738
+methods,KEGG enrichment,Both-supported,Oxytocin signaling pathway,0.181818182,6,0.003177087
+methods,KEGG enrichment,Both-supported,Ras signaling pathway,0.181818182,6,0.01183707
+methods,KEGG enrichment,Both-supported,Long-term depression,0.151515152,5,0.00121979
+methods,KEGG enrichment,Both-supported,Serotonergic synapse,0.151515152,5,0.004164575
+methods,KEGG enrichment,Both-supported,Phospholipase D signaling pathway,0.151515152,5,0.013356363
+methods,KEGG enrichment,Both-supported,Alcoholism,0.151515152,5,0.013356363
+methods,KEGG enrichment,Both-supported,Rap1 signaling pathway,0.151515152,5,0.033052978
+methods,KEGG enrichment,Both-supported,PD-L1 expression and PD-1 checkpoint pathway in cancer,0.121212121,4,0.013356363
+methods,KEGG enrichment,Denovonear-supported,PI3K-Akt signaling pathway,0.333333333,5,0.014390931
+methods,KEGG enrichment,Denovonear-supported,Dopaminergic synapse,0.266666667,4,0.010417987
+methods,KEGG enrichment,Denovonear-supported,Glutamatergic synapse,0.266666667,4,0.010417987
+methods,KEGG enrichment,Denovonear-supported,Kaposi sarcoma-associated herpesvirus infection,0.266666667,4,0.010417987
+methods,KEGG enrichment,Denovonear-supported,Human papillomavirus infection,0.266666667,4,0.04908794
+methods,KEGG enrichment,Denovonear-supported,PD-L1 expression and PD-1 checkpoint pathway in cancer,0.2,3,0.017732327
+methods,KEGG enrichment,Denovonear-supported,Serotonergic synapse,0.2,3,0.023736396
+methods,KEGG enrichment,Denovonear-supported,Hepatitis C,0.2,3,0.028244159
+methods,DisGeNET enrichment,Both-supported,Intellectual Disability,0.25,11,0.000481184
+methods,DisGeNET enrichment,Both-supported,Neurodevelopmental Disorders,0.204545455,9,0.006204537
+methods,DisGeNET enrichment,Both-supported,Neurodevelopmental delay,0.181818182,8,2.17105E-05
+methods,DisGeNET enrichment,Both-supported,Global developmental delay,0.181818182,8,0.000440601
+methods,DisGeNET enrichment,Both-supported,Autism Spectrum Disorders,0.159090909,7,0.012450435
+methods,DisGeNET enrichment,Both-supported,Noonan Syndrome,0.136363636,6,2.61562E-07
+methods,DisGeNET enrichment,Both-supported,RASopathy,0.136363636,6,2.61562E-07
+methods,DisGeNET enrichment,Both-supported,Non-specific syndromic intellectual disability,0.136363636,6,0.015244809
+methods,DisGeNET enrichment,Denovonear-supported,Intellectual Disability,0.434782609,10,1.13685E-05
+methods,DisGeNET enrichment,Denovonear-supported,Seizures,0.347826087,8,3.6164E-06
+methods,DisGeNET enrichment,Denovonear-supported,Neurodevelopmental Disorders,0.347826087,8,0.00044817
+methods,DisGeNET enrichment,Denovonear-supported,Non-specific syndromic intellectual disability,0.260869565,6,0.000846493
+methods,DisGeNET enrichment,Denovonear-supported,Global developmental delay,0.217391304,5,0.003978437
+methods,DisGeNET enrichment,Denovonear-supported,Autism Spectrum Disorders,0.217391304,5,0.01261182
+annotation,GO Biological Process,Annotated genes in database,modulation of chemical synaptic transmission,0.185185185,10,0.003455215
+annotation,GO Biological Process,Annotated genes in database,regulation of trans-synaptic signaling,0.185185185,10,0.003455215
+annotation,GO Biological Process,Annotated genes in database,regulation of vesicle-mediated transport,0.166666667,9,0.012916911
+annotation,GO Biological Process,Annotated genes in database,response to peptide hormone,0.148148148,8,0.013879716
+annotation,GO Biological Process,Annotated genes in database,regulation of secretion,0.148148148,8,0.045814832
+annotation,GO Biological Process,Annotated genes in database,cellular response to peptide hormone stimulus,0.12962963,7,0.013821138
+annotation,GO Biological Process,Annotated genes in database,protein localization to cell periphery,0.12962963,7,0.02211844
+annotation,GO Biological Process,Annotated genes in database,Ras protein signal transduction,0.111111111,6,0.003455215
+annotation,GO Biological Process,Others,cellular response to peptide hormone stimulus,0.137931034,8,0.022259981
+annotation,KEGG enrichment,Annotated genes in database,Dopaminergic synapse,0.195652174,9,7.19916E-06
+annotation,KEGG enrichment,Annotated genes in database,Human cytomegalovirus infection,0.195652174,9,6.98247E-05
+annotation,KEGG enrichment,Annotated genes in database,PI3K-Akt signaling pathway,0.195652174,9,0.001291656
+annotation,KEGG enrichment,Annotated genes in database,Pathways in cancer,0.195652174,9,0.007384598
+annotation,KEGG enrichment,Annotated genes in database,Relaxin signaling pathway,0.173913043,8,3.07022E-05
+annotation,KEGG enrichment,Annotated genes in database,Alcoholism,0.173913043,8,7.73458E-05
+annotation,KEGG enrichment,Annotated genes in database,Human immunodeficiency virus 1 infection,0.173913043,8,0.000188397
+annotation,KEGG enrichment,Annotated genes in database,Ras signaling pathway,0.173913043,8,0.000383567
+annotation,DisGeNET enrichment,Annotated genes in database,Intellectual Disability,0.481481481,26,2.18E-15
+annotation,DisGeNET enrichment,Annotated genes in database,Neurodevelopmental Disorders,0.37037037,20,4.55E-10
+annotation,DisGeNET enrichment,Annotated genes in database,Non-specific syndromic intellectual disability,0.296296296,16,4.55E-10
+annotation,DisGeNET enrichment,Annotated genes in database,Seizures,0.277777778,15,2.16E-10
+annotation,DisGeNET enrichment,Annotated genes in database,Global developmental delay,0.277777778,15,7.1E-10
+annotation,DisGeNET enrichment,Annotated genes in database,Autism Spectrum Disorders,0.222222222,12,1.61E-05
+annotation,DisGeNET enrichment,Annotated genes in database,Neurodevelopmental delay,0.185185185,10,6.37E-07
+annotation,DisGeNET enrichment,Annotated genes in database,Prostatic Neoplasms,0.185185185,10,0.000950174
