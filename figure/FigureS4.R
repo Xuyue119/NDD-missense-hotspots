@@ -116,28 +116,64 @@ stopifnot(all(required %in% names(z)), all(z$GeneRatio_num>=0), all(z$Count>=0),
 
 z <- z %>% filter(FDR<0.05)
 
-for(analysis in c("methods","annotation")){
-  d <- z[z$Analysis==analysis, , drop=FALSE]
-  if(analysis=="methods"){ db_order <- c("GO_BP","KEGG","DisGeNET"); panel <- "FigureS4C"
-  } else { db_order <- c("GO_MF","KEGG","DisGeNET"); panel <- "FigureS4D" }
+# Figure S4C
+# 1. Prepare data
+c <- z %>% filter(Analysis=="methods")
+db_order <- c("GO Biological Process","KEGG enrichment","DisGeNET enrichment")
+class_order <- c("Both-supported","Denovonear-supported","3D-CLUMP-supported")
 
-  plots <- lapply(db_order, function(db){
-    g <- d[d$Database==db, , drop=FALSE]
-    if(nrow(g)==0) return(ggplot() + theme_void() + labs(title=db))
-    g$Class <- factor(g$Class, levels=unique(g$Class))
-    g$Term <- tidytext::reorder_within(g$Description, g$GeneRatio_num, g$Class)
-    ggplot(g, aes(x=GeneRatio_num, y=Term)) +
-      geom_point(aes(size=Count, fill=FDR), shape=21, color="black", stroke=0.3) +
-      scale_size(range=c(3,8), name="Count") +
-      scale_fill_gradient(low="#2166AC", high="#B2182B", name="BH-adjusted P") +
-      tidytext::scale_y_reordered() +
-      facet_grid(Class~., scales="free_y", space="free_y") +
-      labs(x="Gene ratio", y=NULL, title=db) +
-      theme_classic(base_size=10) +
-      theme(strip.text=element_text(face="bold"), plot.title=element_text(face="bold"),
-            axis.text.y=element_text(size=8))
-  })
+# 2. Plot
+plots <- lapply(db_order, function(db){
+  g <- c %>% filter(Database==db)
+  if(nrow(g)==0) return(ggplot() + theme_void() + labs(title=db))
+  g$Class <- factor(g$Class, levels=class_order)
+  g$Term <- reorder_within(g$Description, g$GeneRatio_num, g$Class)
+  ggplot(g, aes(x=GeneRatio_num, y=Term)) +
+    geom_point(aes(size=Count, fill=FDR), shape=21, color="black", stroke=0.3) +
+    scale_size_continuous(range=c(3,8), limits=range(z$Count), name="Count") +
+    scale_fill_gradient(low="#2166AC", high="#B2182B", name="FDR-adjusted P") +
+    scale_y_reordered() +
+    facet_grid(Class~., scales="free_y", space="free_y") +
+    labs(x="Gene ratio", y=NULL, title=db) +
+    theme_classic(base_size=10) +
+    theme(strip.text=element_text(face="bold"), 
+          plot.title=element_text(face="bold"), axis.text.y=element_text(size=8))
+})
 
-  p <- cowplot::plot_grid(plotlist=plots, nrow=1, align="h", axis="tb")
-  save_plot(p, paste0(panel, "_enrichment"), 52, 18)
-}
+# 3. Combine and save
+p_s4c <- plot_grid(plotlist=plots, nrow=1, align="h", axis="tb")
+print(p_s4c)
+save_plot(p_s4c, "FigureS4C_enrichment", 52, 18)
+
+#Figure S4D
+# 1. Prepare data
+d <- z %>% filter(Analysis=="annotation")
+db_order <- c("GO Biological Process","KEGG enrichment","DisGeNET enrichment")
+class_order <- c("Annotated genes in database","Others")
+
+# 2. Plot
+plots <- lapply(db_order, function(db){
+  g <- d %>% filter(Database==db)
+  # Add placeholders for groups without significant enrichment
+  missing_class <- setdiff(class_order, unique(g$Class))
+  if(length(missing_class)>0){
+    g <- bind_rows(g, data.frame(Analysis="annotation", Database=db, Class=missing_class, Description="No significant enrichment", GeneRatio_num=NA_real_, Count=NA_real_, FDR=NA_real_))
+  }
+  g$Class <- factor(g$Class, levels=class_order)
+  g$Term <- tidytext::reorder_within(g$Description, ifelse(is.na(g$GeneRatio_num), 0, g$GeneRatio_num), g$Class)
+  ggplot(g, aes(x=GeneRatio_num, y=Term)) +
+    geom_blank(data=g, aes(y=Term), inherit.aes=FALSE) +
+    geom_point(data=g %>% filter(!is.na(FDR)), aes(size=Count, fill=FDR), shape=21, color="black", stroke=0.3) +
+    scale_size_continuous(range=c(3,8), limits=range(z$Count), name="Count") +
+    scale_fill_gradient(low="#2166AC", high="#B2182B", name="FDR-adjusted P") +
+    tidytext::scale_y_reordered() +
+    facet_grid(Class~., scales="free_y", space="free_y") +
+    labs(x="Gene ratio", y=NULL, title=db) +
+    theme_classic(base_size=10) +
+    theme(strip.text=element_text(face="bold"), plot.title=element_text(face="bold"), axis.text.y=element_text(size=8))
+})
+
+# 3. Combine and save
+p_s4d <- cowplot::plot_grid(plotlist=plots, nrow=1, align="h", axis="tb")
+print(p_s4d)
+save_plot(p_s4d, "FigureS4D_enrichment", 52, 18)
