@@ -3,27 +3,56 @@ setwd(Sys.getenv("NDD_ROOT","."))
 
 library(ggplot2)
 
+dir.create("output",showWarnings=FALSE)
+
 #Figure S5B-D
-read_input<-function(f,cols){p<-file.path("data",f);if(!file.exists(p))stop("Missing ",p);d<-read.csv(p,check.names=FALSE,stringsAsFactors=FALSE);m<-setdiff(cols,names(d));if(length(m))stop(f," missing: ",paste(m,collapse=", "));d}
-fmtp<-function(p)ifelse(p<.001,"<0.001",sprintf("%.3f",p))
-cols<-c("Denovonear-clustered"="#c75a35","3D-CLUMP-clustered"="#4C83A8")
-forest<-read_input("FigureS5B_forest.csv",c("Score","Label","Beta","CI_low","CI_high","P_BH"))
-oe<-read_input("FigureS5CD_oe.csv",
-               c("Metric","Group","N","Hits","Observed","Expected","Fisher_P","OE_P"))
+# 1. Export function
+save_panel <- function(p,k,w,h){
+  print(p)
+  for(e in c("svg","pdf"))
+    ggsave(paste0("output/FigureS5",k,".",e),p,width=w,height=h,units="cm",device=if(e=="svg") svglite::svglite else cairo_pdf)
+}
 
-#Figure S5B
-order_score<-c("CADD_phred","REVEL_rankscore","MPC_rankscore","AlphaMissense_rankscore")
-forest<-forest[match(order_score,forest$Score),,drop=FALSE]
-if(anyNA(forest$Score))stop("Missing predictor score")
-forest$Y<-rev(seq_len(nrow(forest)))
-forest$Stars<-ifelse(forest$P_BH<.001,"***",ifelse(forest$P_BH<.01,"**",ifelse(forest$P_BH<.05,"*","")))
-p<-ggplot(forest,aes(x=Beta,y=Y))+geom_vline(xintercept=0,linetype="dashed",color="grey65")+geom_segment(aes(x=CI_low,xend=CI_high,yend=Y),linewidth=.7,color="#c75a35")+geom_point(size=2.6,color="#c75a35")+geom_text(aes(label=Stars),nudge_y=.22,size=4)+scale_y_continuous(breaks=forest$Y,labels=forest$Label)+labs(x="Standardized score difference: Denovonear-clustered - 3D-CLUMP-clustered (95% CI)",y=NULL)+theme_classic(base_size=10)+theme(axis.line.y=element_blank(),axis.ticks.y=element_blank())
-print(p)
-ggsave("output/FigureS5B.svg",p,width=9,height=5,units="cm")
+# 2. Figure S5B: standardized prediction score differences
+f <- read.csv("data/FigureS5B_forest.csv")
+ord <- c("CADD_phred","REVEL_rankscore","MPC_rankscore","AlphaMissense_rankscore")
+stopifnot(nrow(f)==4,setequal(f$Score,ord),max(abs(p.adjust(f$P_raw,"BH")-f$P_BH))<1e-8)
+f <- f[match(ord,f$Score),]
+f$y <- 4:1
+f$stars <- cut(f$P_BH,c(0,.001,.01,.05,Inf),c("***","**","*",""),right=FALSE)
 
-#Figure S5C-D
-plot_bar<-function(fig,metric,ymax,breaks){d<-oe[oe$Metric==metric,,drop=FALSE];
-                                           if(nrow(d)!=2L||!setequal(d$Group,names(cols)))stop("Missing groups for ",fig)d$Group<-factor(d$Group,levels=c("Both","Non"));
-                                           p<-ggplot(d,aes(x=Group,y=Observed,fill=Group))+geom_col(width=.6)+geom_point(aes(y=Expected),shape=21,fill="white",color="black",size=3.3,stroke=.9)+geom_text(aes(label=sprintf("%d/%d\n%.1f%%",Hits,N,Observed)),vjust=-.4,size=3)+scale_fill_manual(values=cols)+scale_x_discrete(labels=c("3D-CLUMP-clustered","Denovonear-clustered"))+scale_y_continuous(limits=c(0,ymax),breaks=breaks,labels=function(x)paste0(x,"%"),expand=c(0,0))+labs(subtitle=paste0("Fisher p=",fmtp(d$Fisher_P[1]),"\nO/E p=",fmtp(d$OE_P[1])),x=NULL,y=if(fig=="S5C")"CpG proportion of unique dnMIS variants (%)" else "UniProtKB active/binding-site overlap (%)")+theme_classic(base_size=10)+theme(legend.position="none",plot.subtitle=element_text(hjust=.5));print(p);ggsave(paste0("output/Figure",fig,".svg"),p,width=8,height=9,units="cm")}
-plot_bar("S5C","CpG",45,seq(0,50,10))
-plot_bar("S5D","UniProtKB active/binding",6,seq(0,2.5,0.5))
+p <- ggplot(f,aes(Beta,y))+
+  geom_vline(xintercept=0,linetype=2,color="grey60")+
+  geom_segment(aes(x=CI_low,xend=CI_high,yend=y),color="#C75A35",linewidth=.7)+
+  geom_point(color="#C75A35",size=2.6)+
+  geom_text(aes(label=stars),nudge_y=.22)+
+  scale_y_continuous(breaks=f$y,labels=f$Label,expand=expansion(add=.5))+
+  labs(x="Standardized score difference (95% CI)\nDenovonear-clustered - 3D-CLUMP-clustered",y=NULL)+
+  theme_classic(10)
+save_panel(p,"B",16,7)
+
+# 3. Figure S5C-D: observed and expected proportions
+o <- read.csv("data/FigureS5CD_oe.csv")
+groups <- c("3D-CLUMP-clustered","Denovonear-clustered")
+pal <- setNames(c("#4C83A8","#C75A35"),groups)
+
+for(k in c("C","D")){
+  metric <- if(k=="C") "CpG" else "UniProtKB active/binding"
+  d <- subset(o,Metric==metric)
+  stopifnot(nrow(d)==2,setequal(d$Group,groups),max(abs(d$Observed-100*d$Hits/d$N))<1e-6,
+            length(unique(d$Fisher_P))==1,length(unique(d$OE_P))==1)
+  d$Group <- factor(d$Group,groups)
+  top <- max(d$Observed,d$Expected)
+  d$y <- pmax(d$Observed,d$Expected)+.1*top
+
+  p <- ggplot(d,aes(Group,Observed,fill=Group))+
+    geom_col(width=.6)+
+    geom_point(aes(y=Expected),shape=21,fill="white",size=3)+
+    geom_text(aes(y=y,label=sprintf("%d/%d\n%.1f%%",Hits,N,Observed)),size=3)+
+    scale_fill_manual(values=pal)+
+    scale_y_continuous(limits=c(0,top*1.25),labels=function(x) paste0(x,"%"),expand=c(0,0))+
+    labs(x=NULL,y=if(k=="C") "CpG proportion (%)" else "UniProtKB active/binding-site overlap (%)",
+         subtitle=sprintf("Fisher's exact P = %.3f\nMonte Carlo P = %.3f",d$Fisher_P[1],d$OE_P[1]))+
+    theme_classic(10)+theme(legend.position="none",plot.subtitle=element_text(hjust=.5))
+  save_panel(p,k,11,10)
+}
