@@ -109,71 +109,72 @@ pS4b <- ggplot(s, aes(x=Celltype, y=Class)) +
 save_plot(pS4b, "FigureS4B_scRNA_bubble", 16, 8)
 
 # Figure S4C-D: functional enrichment
+#Input and QC
 z <- read.csv("data/Enrichment_plot.csv", stringsAsFactors=FALSE, check.names=FALSE)
 required <- c("Analysis","Database","Class","Description","GeneRatio_num","Count","FDR")
-stopifnot(all(required %in% names(z)), all(z$GeneRatio_num>=0), all(z$Count>=0),
-          all(z$FDR>=0 & z$FDR<=1), setequal(unique(z$Analysis), c("methods","annotation")))
-
-z <- z %>% filter(FDR<0.05)
-
-# Figure S4C
-# 1. Prepare data
-c <- z %>% filter(Analysis=="methods")
+stopifnot(all(required %in% names(z)), all(complete.cases(z[required])),
+          all(z$GeneRatio_num>0 & z$GeneRatio_num<=1), all(z$Count>0 & z$Count==floor(z$Count)),
+          all(z$FDR>=0 & z$FDR<0.05),
+          setequal(unique(z$Analysis), c("methods","annotation")),
+          !anyDuplicated(z[c("Analysis","Database","Class","Description")]))
 db_order <- c("GO Biological Process","KEGG enrichment","DisGeNET enrichment")
-class_order <- c("Both-supported","Denovonear-supported","3D-CLUMP-supported")
+stopifnot(setequal(unique(z$Database), db_order))
+count_limits <- range(z$Count)
 
-# 2. Plot
-plots <- lapply(db_order, function(db){
+#Figure S4C
+c <- z %>% filter(Analysis=="methods")
+class_order <- c("Both-supported","Denovonear-supported")
+stopifnot(all(c$Class %in% class_order))
+plots_c <- lapply(db_order, function(db){
   g <- c %>% filter(Database==db)
-  if(nrow(g)==0) return(ggplot() + theme_void() + labs(title=db))
+  stopifnot(nrow(g)>0)
   g$Class <- factor(g$Class, levels=class_order)
-  g$Term <- reorder_within(g$Description, g$GeneRatio_num, g$Class)
+  
+  g$Term <- factor(paste(g$Description,g$Class,sep="___"),
+                   levels=rev(unique(paste(g$Description,g$Class,sep="___"))))
   ggplot(g, aes(x=GeneRatio_num, y=Term)) +
     geom_point(aes(size=Count, fill=FDR), shape=21, color="black", stroke=0.3) +
-    scale_size_continuous(range=c(3,8), limits=range(z$Count), name="Count") +
+    scale_size_continuous(range=c(3,8), limits=count_limits, name="Count") +
     scale_fill_gradient(low="#2166AC", high="#B2182B", name="FDR-adjusted P") +
     scale_y_reordered() +
     facet_grid(Class~., scales="free_y", space="free_y") +
     labs(x="Gene ratio", y=NULL, title=db) +
-    theme_classic(base_size=10) +
-    theme(strip.text=element_text(face="bold"), 
-          plot.title=element_text(face="bold"), axis.text.y=element_text(size=8))
+    theme_classic(base_size=10, base_family="Arial") +
+    theme(strip.text=element_text(face="bold"), plot.title=element_text(face="bold"),
+          axis.text.y=element_text(size=8)) +
+    guides(size=guide_legend(order=1), fill=guide_colorbar(order=2))
 })
-
-# 3. Combine and save
-p_s4c <- plot_grid(plotlist=plots, nrow=1, align="h", axis="tb")
+p_s4c <- plot_grid(plotlist=plots_c, nrow=1, align="h", axis="tb")
 print(p_s4c)
-save_plot(p_s4c, "FigureS4C_enrichment", 52, 18)
+ggsave("output/FigureS4C_enrichment.pdf", p_s4c, device=grDevices::cairo_pdf, family="Arial", width=52, height=18, units="cm")
 
 #Figure S4D
-# 1. Prepare data
 d <- z %>% filter(Analysis=="annotation")
-db_order <- c("GO Biological Process","KEGG enrichment","DisGeNET enrichment")
 class_order <- c("Annotated genes in database","Others")
-
-# 2. Plot
-plots <- lapply(db_order, function(db){
+stopifnot(all(d$Class %in% class_order))
+plots_d <- lapply(db_order, function(db){
   g <- d %>% filter(Database==db)
-  # Add placeholders for groups without significant enrichment
   missing_class <- setdiff(class_order, unique(g$Class))
   if(length(missing_class)>0){
-    g <- bind_rows(g, data.frame(Analysis="annotation", Database=db, Class=missing_class, Description="No significant enrichment", GeneRatio_num=NA_real_, Count=NA_real_, FDR=NA_real_))
+    g <- bind_rows(g, data.frame(Analysis="annotation", Database=db, Class=missing_class,
+      Description="No significant enrichment", GeneRatio_num=NA_real_, Count=NA_real_, FDR=NA_real_))
   }
   g$Class <- factor(g$Class, levels=class_order)
-  g$Term <- tidytext::reorder_within(g$Description, ifelse(is.na(g$GeneRatio_num), 0, g$GeneRatio_num), g$Class)
+  g$Term <- factor(paste(g$Description,g$Class,sep="___"),
+                   levels=rev(unique(paste(g$Description,g$Class,sep="___"))))
   ggplot(g, aes(x=GeneRatio_num, y=Term)) +
     geom_blank(data=g, aes(y=Term), inherit.aes=FALSE) +
     geom_point(data=g %>% filter(!is.na(FDR)), aes(size=Count, fill=FDR), shape=21, color="black", stroke=0.3) +
-    scale_size_continuous(range=c(3,8), limits=range(z$Count), name="Count") +
+    scale_size_continuous(range=c(3,8), limits=count_limits, name="Count") +
     scale_fill_gradient(low="#2166AC", high="#B2182B", name="FDR-adjusted P") +
-    tidytext::scale_y_reordered() +
+    scale_y_reordered() +
     facet_grid(Class~., scales="free_y", space="free_y") +
     labs(x="Gene ratio", y=NULL, title=db) +
-    theme_classic(base_size=10) +
-    theme(strip.text=element_text(face="bold"), plot.title=element_text(face="bold"), axis.text.y=element_text(size=8))
+    theme_classic(base_size=10, base_family="Arial") +
+    theme(strip.text=element_text(face="bold"), plot.title=element_text(face="bold"),
+          axis.text.y=element_text(size=8)) +
+    guides(size=guide_legend(order=1), fill=guide_colorbar(order=2))
 })
-
-# 3. Combine and save
-p_s4d <- cowplot::plot_grid(plotlist=plots, nrow=1, align="h", axis="tb")
+p_s4d <- plot_grid(plotlist=plots_d, nrow=1, align="h", axis="tb")
 print(p_s4d)
-save_plot(p_s4d, "FigureS4D_enrichment", 52, 18)
+ggsave("output/FigureS4D_enrichment.pdf", p_s4d, device=grDevices::cairo_pdf, family="Arial", width=52, height=18, units="cm")
